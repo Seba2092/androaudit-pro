@@ -16,7 +16,7 @@ export default function GoogleTranslate() {
         // Google Translate injects <font> tags and modifies text nodes, which causes React's diffing
         // to fail when it tries to remove a node that has been moved or modified.
         const originalRemoveChild = Node.prototype.removeChild;
-        Node.prototype.removeChild = function (child: Node) {
+        Node.prototype.removeChild = function (this: Node, child: Node) {
             if (child.parentNode !== this) {
                 if (process.env.NODE_ENV !== 'production') {
                     console.warn('[GoogleTranslate] Suppressed removeChild error.');
@@ -28,7 +28,7 @@ export default function GoogleTranslate() {
         } as any;
 
         const originalInsertBefore = Node.prototype.insertBefore;
-        Node.prototype.insertBefore = function (newNode: Node, referenceNode: Node | null) {
+        Node.prototype.insertBefore = function (this: Node, newNode: Node, referenceNode: Node | null) {
             if (referenceNode && referenceNode.parentNode !== this) {
                 if (process.env.NODE_ENV !== 'production') {
                     console.warn('[GoogleTranslate] Suppressed insertBefore error.');
