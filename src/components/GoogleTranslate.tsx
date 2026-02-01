@@ -24,7 +24,7 @@ export default function GoogleTranslate() {
                 return child;
             }
             return originalRemoveChild.apply(this, arguments as any);
-        };
+        } as any;
 
         const originalInsertBefore = Node.prototype.insertBefore;
         Node.prototype.insertBefore = function (newNode, referenceNode) {
@@ -35,7 +35,7 @@ export default function GoogleTranslate() {
                 return newNode;
             }
             return originalInsertBefore.apply(this, arguments as any);
-        };
+        } as any;
 
         window.googleTranslateElementInit = () => {
             new window.google.translate.TranslateElement(
